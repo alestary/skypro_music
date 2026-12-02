@@ -1,0 +1,164 @@
+.playlist__track {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.playlist__track:hover .track__titleLink,
+.playlist__track:focus-visible .track__titleLink {
+  color: #b672ff;
+}
+
+.playlist__track:focus-visible {
+  outline: 1px solid #b672ff;
+  outline-offset: 3px;
+}
+
+.track__title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 447px;
+  min-width: 0;
+}
+
+.track__titleImage {
+  width: 51px;
+  height: 51px;
+  flex: 0 0 51px;
+  padding: 16px;
+  margin-right: 17px;
+  position: relative;
+  overflow: hidden;
+  background: #313131;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track__titleSvg {
+  width: 18px;
+  height: 17px;
+  fill: transparent;
+  stroke: #4e4e4e;
+}
+
+.track__title-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Индикатор текущего трека по примеру playing-dot.css из материалов Skypro. */
+.playing-dot {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: block;
+  border-radius: 50%;
+  background-color: #b672ff;
+}
+
+.playing-dot_active {
+  animation: bubble_out 0.6s ease-in-out infinite both;
+}
+
+@keyframes bubble_out {
+  0%,
+  100% {
+    transform: scale(0.5);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+}
+
+.track__titleLink,
+.track__authorLink,
+.track__albumLink,
+.track__timeText {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.track__titleLink { color: #fff; }
+.track__author { width: 321px; display: flex; justify-content: flex-start; }
+.track__authorLink { color: #fff; text-align: left; }
+.track__album { width: 245px; }
+.track__albumLink { color: #696969; }
+.track__time { width: 60px; display: flex; align-items: center; justify-content: flex-end; }
+.track__timeText { color: #696969; text-align: right; }
+
+.track__playbackAnimation {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 48%);
+}
+
+.track__equalizer {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.track__equalizer span {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fff;
+  transform-origin: center;
+  animation: equalizer-bounce 0.8s ease-in-out infinite;
+}
+
+.track__equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.track__equalizer span:nth-child(3) { animation-delay: 0.4s; }
+
+.track__pausedIcon {
+  width: 12px;
+  height: 15px;
+  border-left: 4px solid #fff;
+  border-right: 4px solid #fff;
+}
+
+@keyframes equalizer-bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1.5); }
+}
+
+@media (max-width: 1100px) {
+  .track__title { width: 38%; }
+  .track__author { width: 27%; }
+  .track__album { width: 25%; }
+  .track__time { width: 10%; }
+}
+
+@media (max-width: 760px) {
+  .playlist__track { gap: 12px; }
+  .track__title { width: 48%; }
+  .track__author { width: 28%; }
+  .track__album { display: none; }
+  .track__time { width: 24%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playing-dot_active { animation: none; }
+  .track__equalizer span { animation: none; transform: scaleY(0.7); }
+}
